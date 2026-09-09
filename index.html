@@ -1,1041 +1,803 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT2007 - Engineering Economics Prelim Terminology Quiz (35 Items)</title>
-    <style>
-        :root {
-            --primary: #0033aa;
-            --primary-light: #e6f0ff;
-            --success: #2e7d32;
-            --success-light: #e8f5e9;
-            --error: #c62828;
-            --error-light: #ffebee;
-            --hint: #b45309;
-            --hint-light: #fffbeb;
-            --text: #333333;
-            --bg: #f5f7fa;
-            --card-bg: #ffffff;
-            --border-color: #e9ecef;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Economics - 35-Item Quiz</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-accent: #2563eb;
+      --secondary: #0f172a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #334155;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-        }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
 
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding: 20px;
-            background-color: var(--card-bg);
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border-top: 5px solid var(--primary);
-        }
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      position: relative;
+    }
 
-        h1 {
-            color: var(--primary);
-            margin: 0 0 10px 0;
-            font-size: 24px;
-        }
+    /* Screen Visibility */
+    .screen {
+      display: none;
+      padding: 2rem;
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
 
-        .quiz-info {
-            font-size: 14px;
-            color: #666;
-            font-weight: bold;
-        }
+    .screen.active {
+      display: block;
+    }
 
-        .progress-container {
-            position: sticky;
-            top: 0;
-            background-color: var(--bg);
-            padding: 10px 0;
-            z-index: 100;
-        }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        .progress-bar-bg {
-            background-color: #e0e0e0;
-            height: 12px;
-            border-radius: 6px;
-            overflow: hidden;
-        }
+    /* Start Screen */
+    #start-screen {
+      text-align: center;
+    }
 
-        .progress-bar-fill {
-            background-color: var(--primary);
-            width: 0%;
-            height: 100%;
-            transition: width 0.3s ease;
-        }
+    .start-img-container {
+      width: 100%;
+      max-height: 320px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: #e2e8f0;
+    }
 
-        .stats-strip {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 5px;
-            font-size: 13px;
-            font-weight: bold;
-        }
+    .start-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-        .question-card {
-            background-color: var(--card-bg);
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
+    .title {
+      font-size: 1.75rem;
+      color: var(--secondary);
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
 
-        .question-text {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
+    .subtitle {
+      color: #64748b;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
 
-        .hint-toggle-btn {
-            background: none;
-            border: none;
-            color: var(--hint);
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            margin-bottom: 15px;
-            text-decoration: underline;
-            padding: 0;
-        }
+    /* Quiz Header & Progress */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
 
-        .hint-box {
-            display: none;
-            padding: 12px 15px;
-            background-color: var(--hint-light);
-            border: 1px solid #fef3c7;
-            border-left: 4px solid var(--hint);
-            border-radius: 6px;
-            font-size: 14px;
-            color: #78350f;
-            margin-bottom: 20px;
-        }
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
 
-        .options-list {
-            list-style-type: none;
-            padding: 0;
-            margin: 0;
-        }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary-accent);
+      transition: width 0.3s ease;
+    }
 
-        .option-item {
-            margin-bottom: 12px;
-        }
+    .q-number {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
 
-        .option-button {
-            width: 100%;
-            text-align: left;
-            padding: 14px 18px;
-            background-color: #f8f9fa;
-            border: 2px solid var(--border-color);
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 15px;
-            transition: all 0.2s ease;
-        }
+    /* Question & Options */
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 1.25rem;
+      line-height: 1.4;
+    }
 
-        .option-button:hover:not([disabled]) {
-            background-color: var(--primary-light);
-            border-color: var(--primary);
-        }
+    .options-grid {
+      display: grid;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
 
-        .option-button.correct {
-            background-color: var(--success-light) !important;
-            border-color: var(--success) !important;
-            color: var(--success);
-            font-weight: bold;
-        }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        .option-button.wrong {
-            background-color: var(--error-light) !important;
-            border-color: var(--error) !important;
-            color: var(--error);
-        }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-accent);
+      background-color: #f0f6ff;
+    }
 
-        .explanation-container {
-            display: none;
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-radius: 6px;
-            border: 1px solid #e2e8f0;
-        }
+    .option-btn.selected {
+      border-color: var(--primary-accent);
+      background-color: #eff6ff;
+      font-weight: 600;
+    }
 
-        .explanation-title {
-            font-weight: bold;
-            font-size: 14px;
-            color: #4a5568;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+    .option-btn.correct {
+      border-color: var(--success);
+      background-color: var(--success-bg);
+      color: #14532d;
+      font-weight: 600;
+    }
 
-        .explanation-item {
-            font-size: 14px;
-            margin-bottom: 8px;
-            padding-left: 12px;
-            border-left: 3px solid #cbd5e1;
-        }
+    .option-btn.wrong {
+      border-color: var(--error);
+      background-color: var(--error-bg);
+      color: #7f1d1d;
+    }
 
-        .explanation-item.match-correct {
-            border-left-color: var(--success);
-        }
+    .option-btn:disabled {
+      cursor: default;
+    }
 
-        .feedback-area {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 6px;
-            font-weight: 500;
-            display: none;
-        }
+    /* Extra Boxes: Hint & Explanation */
+    .hint-box, .explanation-box {
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      animation: fadeIn 0.3s ease-out;
+      display: none;
+    }
 
-        .feedback-area.correct {
-            display: block;
-            background-color: var(--success-light);
-            color: var(--success);
-        }
+    .hint-box {
+      background-color: var(--warning-bg);
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
 
-        .feedback-area.wrong {
-            display: block;
-            background-color: var(--error-light);
-            color: var(--error);
-        }
+    .explanation-box {
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
 
-        .control-panel {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 20px;
-            gap: 15px;
-        }
+    .explanation-box.correct-bg {
+      background-color: var(--success-bg);
+      border-color: #bbf7d0;
+    }
 
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            flex: 1;
-            text-align: center;
-        }
+    .explanation-box.wrong-bg {
+      background-color: var(--error-bg);
+      border-color: #fecaca;
+    }
 
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-        }
+    .box-title {
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
 
-        .btn-primary:hover:not([disabled]) {
-            background-color: #002277;
-        }
+    /* Control Buttons */
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
 
-        .btn-secondary {
-            background-color: #e2e8f0;
-            color: #475569;
-        }
+    .btn-group-left, .btn-group-right {
+      display: flex;
+      gap: 0.5rem;
+    }
 
-        .btn-secondary:hover:not([disabled]) {
-            background-color: #cbd5e1;
-        }
+    .btn {
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        .btn:disabled {
-            background-color: #cccccc;
-            cursor: not-allowed;
-            color: #666666;
-        }
+    .btn-primary {
+      background-color: var(--primary-accent);
+      color: white;
+    }
 
-        #results-screen {
-            background-color: var(--card-bg);
-            border-radius: 8px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            display: none;
-        }
+    .btn-primary:hover {
+      background-color: var(--primary);
+    }
 
-        .score-display {
-            font-size: 48px;
-            font-weight: bold;
-            color: var(--primary);
-            margin: 20px 0;
-        }
+    .btn-secondary {
+      background-color: #e2e8f0;
+      color: #475569;
+    }
 
-        .badge {
-            display: inline-block;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
-            background-color: #ffe0b2;
-            color: #e65100;
-            margin-bottom: 10px;
-        }
-    </style>
+    .btn-secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+    }
+
+    .btn-outline:hover {
+      background-color: #f1f5f9;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Result Screen */
+    .result-score {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 480px) {
+      .screen { padding: 1.25rem; }
+      .controls { flex-direction: column; width: 100%; }
+      .btn-group-left, .btn-group-right { width: 100%; }
+      .btn { flex: 1; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
 <div class="container">
-    <header>
-        <h1>Engineering Economics (IT2007)</h1>
-        <div>Prelim Terms & Definitions Mastery Tool (35 Items)</div>
-        <div class="quiz-info" id="quiz-total-counter">Loading Prelim terminology...</div>
-    </header>
+  
+  <!-- START SCREEN -->
+  <div id="start-screen" class="screen active">
+    <div class="start-img-container">
+      <img src="https://cdn.phototourl.com/free/2026-09-09-f646961c-8579-4bc8-822d-184c90c99c8e.jpg" alt="Engineering Economics Quiz" />
+    </div>
+    <h1 class="title">Engineering Economics</h1>
+    <p class="subtitle">35-Item Comprehensive Practice Assessment (Terms, Definitions, & Formulas)</p>
+    <button class="btn btn-primary" style="width: 100%; padding: 0.9rem;" onclick="startQuiz()">Click to Start</button>
+  </div>
 
-    <div class="progress-container" id="quiz-progress-wrapper">
-        <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progress-bar"></div>
-        </div>
-        <div class="stats-strip">
-            <span id="progress-text">Question 1 of X</span>
-            <span id="score-text">Score: 0/0 (0%)</span>
-        </div>
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="screen">
+    <div class="quiz-header">
+      <span class="q-number" id="q-number">Question 1 of 35</span>
+    </div>
+    <div class="progress-bar-container">
+      <div class="progress-bar" id="progress-bar"></div>
     </div>
 
-    <main id="quiz-area">
-        <div class="question-card" id="q-card">
-            <div id="handout-badge-container"></div>
-            <div class="question-text" id="question-text">Question Prompt</div>
-            
-            <button class="hint-toggle-btn" id="hint-toggle-btn" onclick="toggleHint()">💡 Need a hint?</button>
-            <div class="hint-box" id="hint-box">Hint content...</div>
+    <div class="question-text" id="question-text">Loading question...</div>
 
-            <ul class="options-list" id="options-container"></ul>
-            
-            <div class="feedback-area" id="feedback-box">Feedback text</div>
-            
-            <div class="explanation-container" id="explanation-box">
-                <div class="explanation-title">Term Definition Breakdown</div>
-                <div id="explanation-content"></div>
-            </div>
-        </div>
+    <div class="options-grid" id="options-grid"></div>
 
-        <div class="control-panel">
-            <button class="btn btn-secondary" id="prev-btn" onclick="goToPreviousQuestion()" disabled>Previous Question</button>
-            <button class="btn btn-primary" id="next-btn" onclick="goToNextQuestion()" disabled>Next Question</button>
-        </div>
-    </main>
-
-    <div id="results-screen">
-        <h2>Prelim Terms Quiz Complete!</h2>
-        <p>Your responses match your official Prelim course terminology definitions as follows:</p>
-        <div class="score-display" id="final-score">0 / 0</div>
-        <p id="final-percentage">0%</p>
-        <p id="performance-feedback">Feedback message based on grade tier.</p>
-        <button class="btn btn-primary" onclick="restartQuiz()">Restart Prelim Quiz</button>
+    <div class="hint-box" id="hint-box">
+      <span class="box-title">💡 Hint:</span>
+      <span id="hint-text"></span>
     </div>
+
+    <div class="explanation-box" id="explanation-box">
+      <span class="box-title" id="explanation-title">Explanation</span>
+      <span id="explanation-text"></span>
+    </div>
+
+    <div class="controls">
+      <div class="btn-group-left">
+        <button class="btn btn-outline" id="hint-btn" onclick="toggleHint()">Hint</button>
+      </div>
+      <div class="btn-group-right">
+        <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()" disabled>Prev</button>
+        <button class="btn btn-primary" id="check-btn" onclick="checkAnswer()" disabled>Check</button>
+        <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display: none;">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="screen" style="text-align: center;">
+    <h2 class="title">Quiz Completed!</h2>
+    <p class="subtitle">Here is your performance summary:</p>
+    <div class="result-score" id="score-text">0 / 35</div>
+    <p id="feedback-message" style="margin-bottom: 1.5rem; color: #475569;"></p>
+    <button class="btn btn-primary" style="width: 100%; padding: 0.85rem;" onclick="restartQuiz()">Restart Quiz</button>
+  </div>
+
 </div>
 
 <script>
-    const prelimQuizDatabase = [
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What discipline is defined as the systematic evaluation of the economic aspects of engineering solutions and technical proposals?",
-            options: ["Engineering Economics", "Financial Accounting", "Operations Research", "System Dynamics"],
-            answer: "Engineering Economics",
-            hint: "Defined by Eugene Grant as evaluating costs and benefits of technical proposals.",
-            explanations: {
-                "Engineering Economics": "Correct. Discipline concerned with evaluating economic aspects of technical proposals.",
-                "Financial Accounting": "Incorrect. Focuses on reporting historical financial activity.",
-                "Operations Research": "Incorrect. Focuses on mathematical optimization.",
-                "System Dynamics": "Incorrect. Focuses on non-linear system behaviors."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "Which principle of Engineering Economics states that alternatives should be generated through creative brainstorming sessions?",
-            options: ["Principle 1: Develop the Alternatives", "Principle 2: Focus on the Difference", "Principle 4: Use a Common Unit of Measure", "Principle 7: Revisit Your Decisions"],
-            answer: "Principle 1: Develop the Alternatives",
-            hint: "Focuses on generating viable choices.",
-            explanations: {
-                "Principle 1: Develop the Alternatives": "Correct. Emphasizes creativity in option generation.",
-                "Principle 2: Focus on the Difference": "Incorrect. Deals with prioritizing outcome variations.",
-                "Principle 4: Use a Common Unit of Measure": "Incorrect. Deals with monetary unit standards.",
-                "Principle 7: Revisit Your Decisions": "Incorrect. Involves post-evaluation audit."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "Which Engineering Economics principle requires evaluating alternatives strictly based on variations in their prospective future outcomes?",
-            options: ["Principle 2: Focus on the Differences", "Principle 1: Develop the Alternatives", "Principle 3: Use a Consistent Viewpoint", "Principle 5: Consider All Relevant Criteria"],
-            answer: "Principle 2: Focus on the Differences",
-            hint: "Only differences in future outcomes are relevant to decision making.",
-            explanations: {
-                "Principle 2: Focus on the Differences": "Correct. States that only prospective differences among alternatives are relevant.",
-                "Principle 1: Develop the Alternatives": "Incorrect. Focuses on generating solutions.",
-                "Principle 3: Use a Consistent Viewpoint": "Incorrect. Focuses on user perspective.",
-                "Principle 5: Consider All Relevant Criteria": "Incorrect. Focuses on multi-criteria analysis."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "Which principle states that prospective outcomes must be consistently evaluated from the defined perspective of the decision maker?",
-            options: ["Principle 3: Use a Consistent Viewpoint", "Principle 4: Use a Common Unit of Measure", "Principle 6: Make Uncertainty Explicit", "Principle 7: Revisit Your Decisions"],
-            answer: "Principle 3: Use a Consistent Viewpoint",
-            hint: "Maintains owner perspective across evaluations.",
-            explanations: {
-                "Principle 3: Use a Consistent Viewpoint": "Correct. Mandates evaluating outcomes consistently relative to the decision maker.",
-                "Principle 4: Use a Common Unit of Measure": "Incorrect. Concerns standardized monetary metrics.",
-                "Principle 6: Make Uncertainty Explicit": "Incorrect. Concerns risk quantification.",
-                "Principle 7: Revisit Your Decisions": "Incorrect. Concerns tracking actual performance against estimates."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "Which principle emphasizes adopting a standardized monetary unit (such as Pesos) to simplify comparing project outcomes?",
-            options: ["Principle 4: Use a Common Unit of Measure", "Principle 2: Focus on the Differences", "Principle 5: Consider All Relevant Criteria", "Principle 6: Make Uncertainty Explicit"],
-            answer: "Principle 4: Use a Common Unit of Measure",
-            hint: "Translating factors into monetary terms.",
-            explanations: {
-                "Principle 4: Use a Common Unit of Measure": "Correct. Common monetary units facilitate objective comparison.",
-                "Principle 2: Focus on the Differences": "Incorrect. Deals with variations in options.",
-                "Principle 5: Consider All Relevant Criteria": "Incorrect. Includes non-monetary elements.",
-                "Principle 6: Make Uncertainty Explicit": "Incorrect. Focuses on probabilistic variation."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "Which principle requires incorporating both quantitative monetary metrics and qualitative non-monetary factors into decisions?",
-            options: ["Principle 5: Consider All Relevant Criteria", "Principle 3: Use a Consistent Viewpoint", "Principle 1: Develop the Alternatives", "Principle 4: Use a Common Unit of Measure"],
-            answer: "Principle 5: Consider All Relevant Criteria",
-            hint: "Ensures qualitative values like safety and morale are weighed.",
-            explanations: {
-                "Principle 5: Consider All Relevant Criteria": "Correct. Selected alternative must meet both financial metrics and qualitative criteria.",
-                "Principle 3: Use a Consistent Viewpoint": "Incorrect. Establishes stakeholder point of view.",
-                "Principle 1: Develop the Alternatives": "Incorrect. Refers to brainstorming choices.",
-                "Principle 4: Use a Common Unit of Measure": "Incorrect. Standardizes financial metrics."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "Which principle states that uncertainty is inherent in projecting future outcomes and must be explicitly evaluated?",
-            options: ["Principle 6: Make Uncertainty Explicit", "Principle 7: Revisit Your Decisions", "Principle 2: Focus on the Differences", "Principle 1: Develop the Alternatives"],
-            answer: "Principle 6: Make Uncertainty Explicit",
-            hint: "Directly addresses estimating risk in engineering projects.",
-            explanations: {
-                "Principle 6: Make Uncertainty Explicit": "Correct. Recommends projecting ranges of variation for uncertain factors.",
-                "Principle 7: Revisit Your Decisions": "Incorrect. Post-implementation review.",
-                "Principle 2: Focus on the Differences": "Incorrect. Analyzes incremental differences.",
-                "Principle 1: Develop the Alternatives": "Incorrect. Generates starting alternatives."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "Which principle recommends conducting post-implementation audits to compare actual project outcomes with initial estimates?",
-            options: ["Principle 7: Revisit Your Decisions", "Principle 6: Make Uncertainty Explicit", "Principle 3: Use a Consistent Viewpoint", "Principle 5: Consider All Relevant Criteria"],
-            answer: "Principle 7: Revisit Your Decisions",
-            hint: "Improves future estimation accuracy.",
-            explanations: {
-                "Principle 7: Revisit Your Decisions": "Correct. Comparing initial projections with actual performance improves future estimation practices.",
-                "Principle 6: Make Uncertainty Explicit": "Incorrect. Deals with upfront risk evaluation.",
-                "Principle 3: Use a Consistent Viewpoint": "Incorrect. Deals with perspective alignment.",
-                "Principle 5: Consider All Relevant Criteria": "Incorrect. Deals with non-monetary factor inclusion."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "In economics, what fundamental condition causes 'problems of choice' in human decision-making?",
-            options: ["Resource scarcity", "Limited human wants", "Overproduction of goods", "Price control regulations"],
-            answer: "Resource scarcity",
-            hint: "Unlimited human wants vs. limited resources.",
-            explanations: {
-                "Resource scarcity": "Correct. Unlimited human wants face limited availability of economic resources.",
-                "Limited human wants": "Incorrect. Ends/wants are unlimited.",
-                "Overproduction of goods": "Incorrect. Abundance eliminates choice conflict.",
-                "Price control regulations": "Incorrect. External policy constraint, not root cause."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term describes the economic process of creating utility or adding value to goods and services?",
-            options: ["Production", "Consumption", "Distribution", "Depreciation"],
-            answer: "Production",
-            hint: "Creation of utility as defined by Anatol Murad.",
-            explanations: {
-                "Production": "Correct. The act of creating utility or value in material goods or services.",
-                "Consumption": "Incorrect. The direct utilization of utility.",
-                "Distribution": "Incorrect. The division of economic wealth among inputs.",
-                "Depreciation": "Incorrect. Decrease in value over time."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "Which factor of production is defined as a natural resource provided to humanity without human intervention?",
-            options: ["Land", "Labor", "Capital", "Entrepreneurship"],
-            answer: "Land",
-            hint: "Natural resources supplied without human labor.",
-            explanations: {
-                "Land": "Correct. Natural resources including land, minerals, and water.",
-                "Labor": "Incorrect. Human physical or mental effort.",
-                "Capital": "Incorrect. Produced assets used for further production.",
-                "Entrepreneurship": "Incorrect. Risk-taking and business organization."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What factor of production consists of physical, man-made assets created to aid in further manufacturing?",
-            options: ["Capital", "Land", "Labor", "Scarcity"],
-            answer: "Capital",
-            hint: "Machinery, plants, and toolings.",
-            explanations: {
-                "Capital": "Correct. Man-made assets employed to manufacture products.",
-                "Land": "Incorrect. Gifts of nature.",
-                "Labor": "Incorrect. Human workforce efforts.",
-                "Scarcity": "Incorrect. Fundamental economic problem."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What type of consumption fulfills shared public needs using state infrastructure like roads and parks?",
-            options: ["Collective consumption", "Individual consumption", "Private consumption", "Capital formation"],
-            answer: "Collective consumption",
-            hint: "Satisfies community public requirements.",
-            explanations: {
-                "Collective consumption": "Correct. Joint utilization of public infrastructure.",
-                "Individual consumption": "Incorrect. Direct single-person satisfaction.",
-                "Private consumption": "Incorrect. Personal consumer goods usage.",
-                "Capital formation": "Incorrect. Investments in assets."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What relationship does the Law of Demand state between product price and the quantity demanded by consumers?",
-            options: ["Inverse relationship", "Direct relationship", "Exponential relationship", "Zero correlation"],
-            answer: "Inverse relationship",
-            hint: "Price goes up, quantity demanded goes down.",
-            explanations: {
-                "Inverse relationship": "Correct. Lower prices increase demand; higher prices decrease demand.",
-                "Direct relationship": "Incorrect. Characterizes the Law of Supply.",
-                "Exponential relationship": "Incorrect. Describes a non-linear rate of growth.",
-                "Zero correlation": "Incorrect. Implies price does not affect demand."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What relationship does the Law of Supply define between market price and the quantity supplied by producers?",
-            options: ["Direct relationship", "Inverse relationship", "Constant relationship", "Exponential decline"],
-            answer: "Direct relationship",
-            hint: "Producers supply more when price increases.",
-            explanations: {
-                "Direct relationship": "Correct. Higher market prices encourage producers to offer higher quantities.",
-                "Inverse relationship": "Incorrect. Characterizes the Law of Demand.",
-                "Constant relationship": "Incorrect. Implies zero price responsiveness.",
-                "Exponential decline": "Incorrect. Implies supply decreases as price rises."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What category of products directly satisfies end-user desires without requiring further industrial processing?",
-            options: ["Consumer goods and services", "Producer goods and services", "Capital goods", "Raw materials"],
-            answer: "Consumer goods and services",
-            hint: "Direct consumer items like food or clothing.",
-            explanations: {
-                "Consumer goods and services": "Correct. Goods designed for immediate consumer satisfaction.",
-                "Producer goods and services": "Incorrect. Goods used to produce other items.",
-                "Capital goods": "Incorrect. Manufacturing machinery.",
-                "Raw materials": "Incorrect. Inputs requiring manufacturing processing."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What category of products is used by commercial enterprises to generate other products or deliver services?",
-            options: ["Producer goods and services", "Consumer goods and services", "Final goods", "Public goods"],
-            answer: "Producer goods and services",
-            hint: "Industrial goods like machine tools and factory buildings.",
-            explanations: {
-                "Producer goods and services": "Correct. Assets and materials utilized to generate other outputs.",
-                "Consumer goods and services": "Incorrect. Directly fulfill end-user wants.",
-                "Final goods": "Incorrect. Completed consumer products.",
-                "Public goods": "Incorrect. Shared state-provided items."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term refers to expenses that remain constant regardless of fluctuations in production output volume?",
-            options: ["Fixed costs", "Variable costs", "Incremental costs", "Direct costs"],
-            answer: "Fixed costs",
-            hint: "Rent, building insurance, and executive salaries.",
-            explanations: {
-                "Fixed costs": "Correct. Expenses unaffected by output fluctuations within a given capacity.",
-                "Variable costs": "Incorrect. Change proportionally with production.",
-                "Incremental costs": "Incorrect. Cost of producing additional units.",
-                "Direct costs": "Incorrect. Costs directly traceable to a specific unit."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term describes expenses that fluctuate in direct proportion to changes in production output level?",
-            options: ["Variable costs", "Fixed costs", "Sunk costs", "Book costs"],
-            answer: "Variable costs",
-            hint: "Raw materials, direct assembly labor, and power consumption.",
-            explanations: {
-                "Variable costs": "Correct. Costs that scale directly with production output.",
-                "Fixed costs": "Incorrect. Expenses invariant to volume.",
-                "Sunk costs": "Incorrect. Unrecoverable past expenses.",
-                "Book costs": "Incorrect. Non-cash accounting allocations."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What is the additional cost incurred as a result of producing one additional unit of output?",
-            options: ["Incremental cost", "Sunk cost", "Fixed cost", "Opportunity cost"],
-            answer: "Incremental cost",
-            hint: "Also referred to as marginal cost.",
-            explanations: {
-                "Incremental cost": "Correct. The extra expense incurred from increasing production output by an additional unit.",
-                "Sunk cost": "Incorrect. Past unrecoverable outlay.",
-                "Fixed cost": "Incorrect. Baseline overhead expense.",
-                "Opportunity cost": "Incorrect. Benefit foregone from alternative options."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term defines past, unrecoverable expenditures that cannot be changed by any future decision?",
-            options: ["Sunk cost", "Opportunity cost", "First cost", "Variable cost"],
-            answer: "Sunk cost",
-            hint: "Irrelevant for evaluating future prospective alternatives.",
-            explanations: {
-                "Sunk cost": "Correct. Historical outlay unaffected by future choices.",
-                "Opportunity cost": "Incorrect. Value foregone from next best option.",
-                "First cost": "Incorrect. Initial capital requirement.",
-                "Variable cost": "Incorrect. Ongoing volume-dependent operational expense."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term refers to the potential benefit foregone when selecting one option over its best alternative?",
-            options: ["Opportunity cost", "Sunk cost", "Direct cost", "Book cost"],
-            answer: "Opportunity cost",
-            hint: "The potential return given up when choosing one alternative over another.",
-            explanations: {
-                "Opportunity cost": "Correct. Benefit sacrificed by choosing one path over another.",
-                "Sunk cost": "Incorrect. Historical unrecoverable outlay.",
-                "Direct cost": "Incorrect. Cost assigned directly to a product line.",
-                "Book cost": "Incorrect. Accounting depreciation entry."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "In engineering cost accounting, what are non-cash transaction charges such as asset depreciation called?",
-            options: ["Book costs", "Cash costs", "First costs", "Incremental costs"],
-            answer: "Book costs",
-            hint: "Financial records not involving physical cash transactions.",
-            explanations: {
-                "Book costs": "Correct. Non-cash accounting entries representing depreciation or asset revaluation.",
-                "Cash costs": "Incorrect. Transactions requiring real cash disbursements.",
-                "First costs": "Incorrect. Initial capital investment outlays.",
-                "Incremental costs": "Incorrect. Added cost per unit."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term describes expenditures requiring an actual disbursement of physical cash from an enterprise?",
-            options: ["Cash costs", "Book costs", "Sunk costs", "Opportunity costs"],
-            answer: "Cash costs",
-            hint: "Out-of-pocket cash expenditures.",
-            explanations: {
-                "Cash costs": "Correct. Expenses requiring real cash outflow.",
-                "Book costs": "Incorrect. Non-cash accounting allocations.",
-                "Sunk costs": "Incorrect. Irrecoverable historical expenditures.",
-                "Opportunity costs": "Incorrect. Foregone potential earnings."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What is the initial capital expenditure required to purchase, ship, and install equipment for a project?",
-            options: ["First cost", "Salvage value", "Working capital", "Incremental cost"],
-            answer: "First cost",
-            hint: "Upfront capital investment.",
-            explanations: {
-                "First cost": "Correct. Total initial investment to purchase and commission an asset.",
-                "Salvage value": "Incorrect. Market value at the end of asset life.",
-                "Working capital": "Incorrect. Short-term operational liquidity.",
-                "Incremental cost": "Incorrect. Cost of producing extra units."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term describes the estimated market resale or trade-in value of an asset at the end of its service life?",
-            options: ["Salvage value", "Book cost", "Sunk cost", "First cost"],
-            answer: "Salvage value",
-            hint: "Terminal net recovery value.",
-            explanations: {
-                "Salvage value": "Correct. Realizable market value of an asset upon disposal.",
-                "Book cost": "Incorrect. Non-cash accounting charge.",
-                "Sunk cost": "Incorrect. Past unrecoverable expenditure.",
-                "First cost": "Incorrect. Initial setup cost."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What costs can be directly assigned and traced to a specific manufactured product or work order?",
-            options: ["Direct costs", "Indirect costs", "Overhead costs", "Fixed costs"],
-            answer: "Direct costs",
-            hint: "Direct materials and direct labor costs.",
-            explanations: {
-                "Direct costs": "Correct. Expenses directly attributable to specific units produced.",
-                "Indirect costs": "Incorrect. Overhead costs shared across multiple products.",
-                "Overhead costs": "Incorrect. General operating expenses.",
-                "Fixed costs": "Incorrect. Expenses invariant to volume."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term describes shared operating expenses that cannot be directly traced to a single unit of output?",
-            options: ["Indirect costs", "Direct costs", "First costs", "Incremental costs"],
-            answer: "Indirect costs",
-            hint: "Plant utilities, administrative costs, and security services.",
-            explanations: {
-                "Indirect costs": "Correct. Operational overhead shared across multiple units.",
-                "Direct costs": "Incorrect. Traced to specific production units.",
-                "First costs": "Incorrect. Initial capital expense.",
-                "Incremental costs": "Incorrect. Added unit cost."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What pre-determined baseline target costs are planned per unit of output prior to manufacturing?",
-            options: ["Standard costs", "Sunk costs", "Book costs", "Salvage value"],
-            answer: "Standard costs",
-            hint: "Planned targets for materials and labor.",
-            explanations: {
-                "Standard costs": "Correct. Target cost benchmarks established for control purposes.",
-                "Sunk costs": "Incorrect. Past unrecoverable expenditure.",
-                "Book costs": "Incorrect. Non-cash accounting records.",
-                "Salvage value": "Incorrect. Resale value at asset disposal."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term describes the cost of using money, expressed as a rental charge or fee paid by a borrower to a lender?",
-            options: ["Interest", "Principal", "Depreciation", "Capital gain"],
-            answer: "Interest",
-            hint: "The cost of borrowing money over time.",
-            explanations: {
-                "Interest": "Correct. Money paid for the use of borrowed capital.",
-                "Principal": "Incorrect. The initial sum of money borrowed or invested.",
-                "Depreciation": "Incorrect. Loss in asset value over time.",
-                "Capital gain": "Incorrect. Profit from asset sale."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term represents the original amount of money borrowed or invested upon which interest is calculated?",
-            options: ["Principal", "Interest rate", "Future value", "Yield"],
-            answer: "Principal",
-            hint: "The base sum of money before interest accrues.",
-            explanations: {
-                "Principal": "Correct. The initial amount borrowed or invested.",
-                "Interest rate": "Incorrect. The percentage applied to principal.",
-                "Future value": "Incorrect. Principal plus accrued interest.",
-                "Yield": "Incorrect. Return percentage on investment."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What interest calculation method computes interest strictly as a percentage of the original principal alone for the entire duration?",
-            options: ["Simple interest", "Compound interest", "Effective interest", "Nominal interest"],
-            answer: "Simple interest",
-            hint: "Interest generated solely on original principal.",
-            explanations: {
-                "Simple interest": "Correct. Computed only on the original principal amount.",
-                "Compound interest": "Incorrect. Interest calculated on principal plus accumulated interest.",
-                "Effective interest": "Incorrect. True annual rate reflecting compounding frequency.",
-                "Nominal interest": "Incorrect. Stated rate without compounding adjustments."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What economic term defines the ratio of interest accrued to the principal over a specific time unit, usually expressed as a percentage?",
-            options: ["Interest rate", "Discount rate", "Inflation rate", "Tax rate"],
-            answer: "Interest rate",
-            hint: "Expressed as percentage per period (e.g., 5% per annum).",
-            explanations: {
-                "Interest rate": "Correct. Percentage charged on principal per unit time.",
-                "Discount rate": "Incorrect. Rate used to present-value future cash flows.",
-                "Inflation rate": "Incorrect. Rate of general price level increase.",
-                "Tax rate": "Incorrect. Percentage levied by government."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "In financial terms, what is the funds reserve required to cover everyday short-term operating expenditures called?",
-            options: ["Working capital", "First cost", "Fixed asset", "Salvage value"],
-            answer: "Working capital",
-            hint: "Operating funds required for day-to-day transactions.",
-            explanations: {
-                "Working capital": "Correct. Funds needed to tie over short-term operating expenses.",
-                "First cost": "Incorrect. Initial asset purchase expense.",
-                "Fixed asset": "Incorrect. Long-term physical facility/equipment.",
-                "Salvage value": "Incorrect. End-of-life resale value."
-            }
-        },
-        {
-            handout: "Handout 1 (Prelim)",
-            question: "What term describes human mental or physical effort exerted in the production process for economic remuneration?",
-            options: ["Labor", "Land", "Capital", "Management"],
-            answer: "Labor",
-            hint: "Human worker input factor.",
-            explanations: {
-                "Labor": "Correct. Human physical or mental effort in output generation.",
-                "Land": "Incorrect. Natural physical resources.",
-                "Capital": "Incorrect. Man-made manufacturing assets.",
-                "Management": "Incorrect. Administrative oversight subset of labor/entrepreneurship."
-            }
-        }
-    ];
+  const quizData = [
+    {
+      q: "Which discipline is defined as the systematic evaluation of the costs and benefits of proposed technical projects?",
+      options: ["Macroeconomics", "Engineering Economics", "Operations Management", "Financial Accounting"],
+      answer: 1,
+      hint: "It blends economic evaluation with technical engineering projects (Eugene Grant).",
+      explanation: "Engineering Economics is the discipline concerned with the economic aspects of engineering, involving the systematic evaluation of project costs and benefits."
+    },
+    {
+      q: "According to Principle 3 of Engineering Economics, outcomes of alternatives should be developed from a:",
+      options: ["Random perspective", "Consistent viewpoint", "Short-term financial view", "Government-mandated standard"],
+      answer: 1,
+      hint: "Focuses on goal-setting mode and consistent decision-maker perspective.",
+      explanation: "Principle 3 states: 'Use a Consistent Viewpoint'—the prospective outcomes should be consistently developed from a defined point of view."
+    },
+    {
+      q: "Which principle of Engineering Economics emphasizes comparing initial projected outcomes with actual results achieved?",
+      options: ["Principle 1: Develop Alternatives", "Principle 4: Common Unit", "Principle 6: Make Uncertainty Explicit", "Principle 7: Revisit Your Decisions"],
+      answer: 3,
+      hint: "It involves learning from and adapting based on past experience.",
+      explanation: "Principle 7: 'Revisit Your Decisions' requires subsequent comparison of initial projected outcomes with actual results achieved."
+    },
+    {
+      q: "In the basic economic problem, human ends (wants) are ______ while means (resources) are ______.",
+      options: ["Limited; Unlimited", "Unlimited; Limited", "Equal; Constant", "Scarce; Abundant"],
+      answer: 1,
+      hint: "Scarcity arises because our desires grow continuously but resources do not.",
+      explanation: "The economic problem stems from ends (wants) being unlimited while means (resources) are limited."
+    },
+    {
+      q: "Who defined production as the 'creation of utilities'?",
+      options: ["Anatol Murad", "Eugene Grant", "Alfred Marshall", "Paul Samuelson"],
+      answer: 0,
+      hint: "An early economist quoted specifically on utility creation in production.",
+      explanation: "Anatol Murad defined production as 'the creation of utilities' or creation of value in goods/services."
+    },
+    {
+      q: "Which factor of production is provided to humankind as a free gift of nature?",
+      options: ["Labor", "Capital", "Land", "Entrepreneurship"],
+      answer: 2,
+      hint: "Includes natural resources available without human intervention.",
+      explanation: "Land is the factor of production available to humankind as a free gift of nature."
+    },
+    {
+      q: "The physical or mental effort of human beings in the process of production is defined as:",
+      options: ["Capital", "Labor", "Entrepreneurship", "Utility"],
+      answer: 1,
+      hint: "Includes services rendered by doctors, factory workers, teachers, and lawyers.",
+      explanation: "Labor constitutes the physical or mental effort of human beings during production."
+    },
+    {
+      q: "What is capital in economic terms?",
+      options: ["Free gifts of nature", "Man-made material used for further production", "Total consumer expenditure", "Liquid cash reserved for tax"],
+      answer: 1,
+      hint: "It is wealth in the form of goods or money used to produce more wealth.",
+      explanation: "Capital is man-made material and a source of production used specifically for further production."
+    },
+    {
+      q: "The usage of public highways, dams, bridges, and parks is an example of:",
+      options: ["Individual consumption", "Collective consumption", "Private investment", "Capital formation"],
+      answer: 1,
+      hint: "It leads to the final satisfaction of collective/public wants.",
+      explanation: "Collective consumption satisfies shared public wants, such as using roads, bridges, and parks."
+    },
+    {
+      q: "The excess of total production over consumption in an accounting year is called:",
+      options: ["Working Capital", "Capital Formation or Investment", "Salvage Value", "Sunk Cost"],
+      answer: 1,
+      hint: "Part of production saved for further production.",
+      explanation: "Investment (or capital formation) is the portion of production during a year that is not consumed but saved for further production."
+    },
+    {
+      q: "The Law of Demand states that, other things being equal, as price falls, quantity demanded ______.",
+      options: ["Contracts", "Extends (Increases)", "Remains unchanged", "Drops to zero"],
+      answer: 1,
+      hint: "There is an inverse relationship between price and quantity demanded.",
+      explanation: "The Law of Demand states that demand extends (increases) when price falls and contracts when price rises."
+    },
+    {
+      q: "The Law of Supply states that, other things being equal, when price rises, supply ______.",
+      options: ["Contracts", "Extends (Increases)", "Stays static", "Becomes negative"],
+      answer: 1,
+      hint: "Producers want to sell more at higher prices.",
+      explanation: "The Law of Supply states that higher prices lead to greater quantity supplied (supply extends)."
+    },
+    {
+      q: "Items or goods vital to the function and survival of an enterprise are classified as:",
+      options: ["Luxuries", "Necessities", "Producer Goods", "Implicit Costs"],
+      answer: 1,
+      hint: "For example, cash supply for a snack factory to pay employee wages.",
+      explanation: "A necessity is a good vital to the function and survival of an enterprise."
+    },
+    {
+      q: "Products or services directly used by individuals to satisfy their personal desires are called:",
+      options: ["Producer goods and services", "Consumer goods and services", "Capital equipment", "Fixed utilities"],
+      answer: 1,
+      hint: "Examples include food, homes, clothing, and mobile phones.",
+      explanation: "Consumer goods and services are directly used by consumers to satisfy their desires."
+    },
+    {
+      q: "Manufacturing infrastructure, machinery, and control systems are examples of:",
+      options: ["Consumer goods", "Producer goods and services", "Non-economic goods", "Working expenses"],
+      answer: 1,
+      hint: "Used to produce other goods or services.",
+      explanation: "Producer goods and services are products/services used to produce consumer goods or other producer goods."
+    },
+    {
+      q: "Costs that do not change over a wide range of output levels (e.g., warehouse rent, insurance) are:",
+      options: ["Variable costs", "Fixed costs", "Incremental costs", "Direct costs"],
+      answer: 1,
+      hint: "These must be paid regardless of the output level.",
+      explanation: "Fixed costs remain constant over a wide activity range regardless of production volume."
+    },
+    {
+      q: "Costs that vary directly with changes in the level of production activity (e.g., raw materials) are:",
+      options: ["Fixed costs", "Variable costs", "Sunk costs", "Book costs"],
+      answer: 1,
+      hint: "Examples include direct labor, raw materials, and electric power.",
+      explanation: "Variable costs change in response to changes in the project's activity level."
+    },
+    {
+      q: "The additional cost resulting from increasing production output by one or more units is called:",
+      options: ["Standard cost", "Incremental cost", "Opportunity cost", "Sunk cost"],
+      answer: 1,
+      hint: "If output increases from 10 to 11 units and cost goes from 2,000 to 2,200, this cost is 200.",
+      explanation: "Incremental cost is the additional cost resulting from increasing output by one or more units."
+    },
+    {
+      q: "Noncash costs such as depreciation on equipment are referred to as:",
+      options: ["Cash costs", "Book costs", "Direct costs", "Working capital"],
+      answer: 1,
+      hint: "They do not involve actual cash transactions.",
+      explanation: "Book costs are noncash expenses, such as depreciation on machinery."
+    },
+    {
+      q: "A cost incurred in the past that cannot be recovered or altered by any future decision is a:",
+      options: ["Opportunity cost", "Sunk cost", "Fixed cost", "Variable cost"],
+      answer: 1,
+      hint: "Like a non-refundable down payment made on a secondhand vehicle.",
+      explanation: "Sunk cost refers to a past cost that cannot be changed by present or future actions."
+    },
+    {
+      q: "The value of a resource in its best alternative use is known as:",
+      options: ["Sunk cost", "Opportunity cost (Implicit cost)", "First cost", "Incremental cost"],
+      answer: 1,
+      hint: "Foregone profit from not investing capital in the next best alternative.",
+      explanation: "Opportunity cost (implicit cost) is the potential benefit lost when choosing one alternative over another."
+    },
+    {
+      q: "The trade-in or market value of an asset after its useful life is completed is called its:",
+      options: ["First cost", "Salvage value", "Book cost", "Working capital"],
+      answer: 1,
+      hint: "The value recovered at the end of equipment usage.",
+      explanation: "Salvage value is the estimated trade-in or disposal value of equipment after its full service life."
+    },
+    {
+      q: "Funds required for day-to-day operations of an enterprise are termed:",
+      options: ["Equity Capital", "Working Capital", "Sunk Cost", "Fixed Investment"],
+      answer: 1,
+      hint: "Keeps everyday operational activities running smoothly.",
+      explanation: "Working capital consists of funds required for day-to-day business operations."
+    },
+    {
+      q: "Capital obtained from external lenders for investment is classified as:",
+      options: ["Equity Capital", "Debt Capital", "Salvage Capital", "Retained Earnings"],
+      answer: 1,
+      hint: "It is borrowed money from financial institutions or individuals.",
+      explanation: "Debt Capital (Borrowed Capital) is obtained from lenders for investment."
+    },
+    {
+      q: "From an investor's perspective, interest earned expressed as a percentage of the original principal is:",
+      options: ["Interest Rate", "Rate of Return (ROR / ROI)", "Opportunity Ratio", "Discount Margin"],
+      answer: 1,
+      hint: "Calculated as (Interest Earned / Principal) × 100%.",
+      explanation: "Rate of Return (ROR or ROI) is the percentage return earned on an initial principal investment."
+    },
+    {
+      q: "What is the formula for calculating Simple Interest (I)?",
+      options: ["I = P(1 + i)^n", "I = P * n * i", "I = P / (n * i)", "I = P * (1 + ni)"],
+      answer: 1,
+      hint: "Simple interest is linear with respect to principal, time, and rate.",
+      explanation: "Simple interest is calculated as I = P * n * i, where P = principal, n = number of periods, i = interest rate."
+    },
+    {
+      q: "If you borrow ₱20,000 for 4 years at 5% simple interest per year, what is the total amount (F) to be paid?",
+      options: ["₱21,000", "₱24,000", "₱25,000", "₱22,000"],
+      answer: 1,
+      hint: "Use F = P(1 + ni) -> 20,000 * (1 + 4 * 0.05).",
+      explanation: "F = P(1 + ni) = 20,000 * (1 + 0.20) = ₱24,000."
+    },
+    {
+      q: "What is the standard formula for the Future Compound Amount (A or F)?",
+      options: ["A = P(1 + ni)", "A = P(1 + i)^n", "A = P * i * n", "A = P / (1 + i)^n"],
+      answer: 1,
+      hint: "Interest is compounded exponentially over n periods.",
+      explanation: "The compound amount formula is A = P(1 + i)^n."
+    },
+    {
+      q: "Calculate the total compound amount for ₱1,000 deposited for 5 years at 5% annual compound interest.",
+      options: ["₱1,250", "₱1,276", "₱1,300", "₱1,500"],
+      answer: 1,
+      hint: "A = 1000 * (1 + 0.05)^5 = 1000 * 1.27628.",
+      explanation: "A = 1,000 * (1.05)^5 = ₱1,276.28 (rounded to ₱1,276)."
+    },
+    {
+      q: "Which concept states that different sums of money at different times can be equal in economic value?",
+      options: ["Marginal Utility", "Economic Equivalence", "Capital Inflation", "Compound Ratio"],
+      answer: 1,
+      hint: "Accounts for time value of money and interest rates together.",
+      explanation: "Economic equivalence means different amounts of money at different time points have equal economic value."
+    },
+    {
+      q: "In Cash Flow Diagrams, downward arrows represent:",
+      options: ["Cash inflows (Receipts)", "Cash outflows (Expenses)", "Net profit margin", "Salvage gains"],
+      answer: 1,
+      hint: "Indicates disbursements, first costs, or operating costs.",
+      explanation: "Downward arrows represent expenses or negative cash flows (cash outflows)."
+    },
+    {
+      q: "In Cash Flow Diagrams, upward arrows represent:",
+      options: ["Cash outflows (Expenses)", "Cash inflows (Receipts)", "Interest rates", "Depreciation losses"],
+      answer: 1,
+      hint: "Indicates revenues, savings, or salvage values.",
+      explanation: "Upward arrows represent receipts or positive cash flows (cash inflows)."
+    },
+    {
+      q: "Net Cash Flow is determined by which formula?",
+      options: ["Receipts + Disbursements", "Receipts - Disbursements", "Disbursements / Receipts", "Principal × Interest Rate"],
+      answer: 1,
+      hint: "Cash Inflows minus Cash Outflows.",
+      explanation: "Net Cash Flow = Receipts - Disbursements (Inflows minus Outflows)."
+    },
+    {
+      q: "In standard engineering economics notation, what does 'A' represent?",
+      options: ["Present sum", "Future sum", "Uniform series end-of-period cash flow", "Interest rate"],
+      answer: 2,
+      hint: "Equal amounts occurring at the end of consecutive periods.",
+      explanation: "'A' represents end-of-period uniform cash flows (or equivalent uniform series)."
+    },
+    {
+      q: "In notation, what does 'G' stand for in cash flow calculations?",
+      options: ["Gross profit", "Government tax rate", "Uniform gradient amount", "General inflation rate"],
+      answer: 2,
+      hint: "Used when cash flows increase or decrease by a constant amount each period.",
+      explanation: "'G' represents uniform gradient amounts (constant rate of change per period)."
+    }
+  ];
 
-    let quizData = [];
-    let currentQuestionIndex = 0;
-    let score = 0;
-    let totalQuestions = 0;
-    let userSelectionsLog = []; 
+  let currentIdx = 0;
+  let userAnswers = new Array(quizData.length).fill(null);
+  let checkedState = new Array(quizData.length).fill(false);
 
-    const qCard = document.getElementById('q-card');
-    const questionText = document.getElementById('question-text');
-    const optionsContainer = document.getElementById('options-container');
-    const feedbackBox = document.getElementById('feedback-box');
-    const hintBox = document.getElementById('hint-box');
-    const hintToggleBtn = document.getElementById('hint-toggle-btn');
-    const explanationBox = document.getElementById('explanation-box');
-    const explanationContent = document.getElementById('explanation-content');
-    const prevBtn = document.getElementById('prev-btn');
-    const nextBtn = document.getElementById('next-btn');
-    const progressBar = document.getElementById('progress-bar');
-    const progressText = document.getElementById('progress-text');
-    const scoreText = document.getElementById('score-text');
-    const resultsScreen = document.getElementById('results-screen');
-    const finalScore = document.getElementById('final-score');
-    const finalPercentage = document.getElementById('final-percentage');
-    const performanceFeedback = document.getElementById('performance-feedback');
-    const quizProgressWrapper = document.getElementById('quiz-progress-wrapper');
-    const quizTotalCounter = document.getElementById('quiz-total-counter');
-    const badgeContainer = document.getElementById('handout-badge-container');
+  const startScreen = document.getElementById('start-screen');
+  const quizScreen = document.getElementById('quiz-screen');
+  const resultScreen = document.getElementById('result-screen');
+  
+  const qNumber = document.getElementById('q-number');
+  const progressBar = document.getElementById('progress-bar');
+  const questionText = document.getElementById('question-text');
+  const optionsGrid = document.getElementById('options-grid');
+  
+  const hintBox = document.getElementById('hint-box');
+  const hintText = document.getElementById('hint-text');
+  const explanationBox = document.getElementById('explanation-box');
+  const explanationTitle = document.getElementById('explanation-title');
+  const explanationText = document.getElementById('explanation-text');
 
-    function initQuiz() {
-        quizData = JSON.parse(JSON.stringify(prelimQuizDatabase));
-        
-        for (let i = quizData.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [quizData[i], quizData[j]] = [quizData[j], quizData[i]];
-        }
+  const prevBtn = document.getElementById('prev-btn');
+  const checkBtn = document.getElementById('check-btn');
+  const nextBtn = document.getElementById('next-btn');
 
-        currentQuestionIndex = 0;
-        score = 0;
-        totalQuestions = quizData.length;
-        userSelectionsLog = new Array(totalQuestions).fill(null);
+  function startQuiz() {
+    startScreen.classList.remove('active');
+    quizScreen.classList.add('active');
+    loadQuestion();
+  }
 
-        quizTotalCounter.textContent = `Prelim Terminology Engine: ${totalQuestions} Terms Loaded`;
-        
-        resultsScreen.style.display = 'none';
-        qCard.style.display = 'block';
-        quizProgressWrapper.style.display = 'block';
+  function loadQuestion() {
+    const item = quizData[currentIdx];
+    
+    qNumber.innerText = `Question ${currentIdx + 1} of ${quizData.length}`;
+    progressBar.style.width = `${((currentIdx + 1) / quizData.length) * 100}%`;
+    
+    questionText.innerText = item.q;
+    
+    hintBox.style.display = 'none';
+    explanationBox.style.display = 'none';
+    explanationBox.className = 'explanation-box';
+
+    optionsGrid.innerHTML = '';
+    item.options.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span>${String.fromCharCode(65 + i)}. ${optText}</span>`;
+      btn.onclick = () => selectOption(i);
+      optionsGrid.appendChild(btn);
+    });
+
+    if (userAnswers[currentIdx] !== null) {
+      const selectedIndex = userAnswers[currentIdx];
+      const buttons = optionsGrid.querySelectorAll('.option-btn');
+      
+      if (checkedState[currentIdx]) {
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === item.answer) btn.classList.add('correct');
+          if (idx === selectedIndex && idx !== item.answer) btn.classList.add('wrong');
+        });
+        showExplanation();
+        checkBtn.style.display = 'none';
         nextBtn.style.display = 'inline-block';
-        prevBtn.style.display = 'inline-block';
-
-        displayQuestion();
-    }
-
-    function displayQuestion() {
-        feedbackBox.style.display = 'none';
-        feedbackBox.className = 'feedback-area';
-        explanationBox.style.display = 'none';
-        explanationContent.innerHTML = '';
-        
-        hintBox.style.display = 'none';
-        hintToggleBtn.textContent = "💡 Need a hint?";
-        
-        optionsContainer.innerHTML = '';
-        badgeContainer.innerHTML = '';
-
-        const currentData = quizData[currentQuestionIndex];
-
-        const badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = currentData.handout;
-        badgeContainer.appendChild(badge);
-
-        questionText.textContent = `${currentQuestionIndex + 1}. ${currentData.question}`;
-        hintBox.textContent = currentData.hint || "No hint specified for this prelim term.";
-
-        let shuffledOptions = [...currentData.options];
-        for (let i = shuffledOptions.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [shuffledOptions[i], shuffledOptions[j]] = [shuffledOptions[j], shuffledOptions[i]];
-        }
-
-        shuffledOptions.forEach(option => {
-            const li = document.createElement('li');
-            li.className = 'option-item';
-            
-            const button = document.createElement('button');
-            button.className = 'option-button';
-            button.textContent = option;
-            button.onclick = () => selectOption(button, option);
-            
-            li.appendChild(button);
-            optionsContainer.appendChild(li);
-        });
-
-        prevBtn.disabled = (currentQuestionIndex === 0);
-
-        if (userSelectionsLog[currentQuestionIndex] !== null) {
-            reapplyLoggedAnswerUi(userSelectionsLog[currentQuestionIndex]);
-            nextBtn.disabled = false;
-        } else {
-            nextBtn.disabled = true;
-        }
-
-        updateProgressStrip();
-    }
-
-    function toggleHint() {
-        if (hintBox.style.display === "none" || hintBox.style.display === "") {
-            hintBox.style.display = "block";
-            hintToggleBtn.textContent = "🙈 Hide hint";
-        } else {
-            hintBox.style.display = "none";
-            hintToggleBtn.textContent = "💡 Need a hint?";
-        }
-    }
-
-    function selectOption(selectedButton, chosenValue) {
-        if (userSelectionsLog[currentQuestionIndex] !== null) return;
-        
-        userSelectionsLog[currentQuestionIndex] = chosenValue;
-        reapplyLoggedAnswerUi(chosenValue);
-        nextBtn.disabled = false;
-        updateProgressStrip();
-    }
-
-    function reapplyLoggedAnswerUi(chosenValue) {
-        const currentData = quizData[currentQuestionIndex];
-        const correctValue = currentData.answer;
-        const buttons = optionsContainer.querySelectorAll('.option-button');
-        
-        buttons.forEach(btn => btn.disabled = true);
-
-        buttons.forEach(btn => {
-            if (btn.textContent === correctValue) {
-                btn.classList.add('correct');
-            }
-            if (btn.textContent === chosenValue && chosenValue !== correctValue) {
-                btn.classList.add('wrong');
-            }
-        });
-
-        if (chosenValue === correctValue) {
-            feedbackBox.textContent = "Correct! The definition matches your Prelim course materials.";
-            feedbackBox.className = "feedback-area correct";
-        } else {
-            feedbackBox.textContent = `Incorrect. The correct core term is: "${correctValue}"`;
-            feedbackBox.className = "feedback-area wrong";
-        }
-
-        explanationContent.innerHTML = '';
-        currentData.options.forEach(option => {
-            const expText = currentData.explanations && currentData.explanations[option] 
-                ? currentData.explanations[option] 
-                : "No explanation available.";
-            
-            const itemDiv = document.createElement('div');
-            itemDiv.className = 'explanation-item';
-            if (option === correctValue) {
-                itemDiv.classList.add('match-correct');
-            }
-            itemDiv.innerHTML = `<strong>${option}:</strong> ${expText}`;
-            explanationContent.appendChild(itemDiv);
-        });
-        explanationBox.style.display = 'block';
-    }
-
-    function updateProgressStrip() {
-        const currentProgressNum = currentQuestionIndex + 1;
-        progressBar.style.width = `${(currentProgressNum / totalQuestions) * 100}%`;
-        progressText.textContent = `Progress: ${currentProgressNum} of ${totalQuestions}`;
-        
-        let answeredTally = 0;
-        let correctTally = 0;
-        
-        userSelectionsLog.forEach((loggedVal, idx) => {
-            if (loggedVal !== null) {
-                answeredTally++;
-                if (loggedVal === quizData[idx].answer) {
-                    correctTally++;
-                }
-            }
-        });
-
-        score = correctTally;
-        let activeRatio = answeredTally > 0 ? Math.round((score / answeredTally) * 100) : 0;
-        scoreText.textContent = `Current Score: ${score}/${answeredTally} (${activeRatio}%)`;
-
-        if (currentQuestionIndex === totalQuestions - 1) {
-            nextBtn.textContent = "Finish Prelim Terms Exam";
-        } else {
-            nextBtn.textContent = "Next Question";
-        }
-    }
-
-    function goToPreviousQuestion() {
-        if (currentQuestionIndex > 0) {
-            currentQuestionIndex--;
-            displayQuestion();
-        }
-    }
-
-    function goToNextQuestion() {
-        if (currentQuestionIndex < totalQuestions - 1) {
-            currentQuestionIndex++;
-            displayQuestion();
-        } else {
-            showFinalResults();
-        }
-    }
-
-    function showFinalResults() {
-        qCard.style.display = 'none';
-        quizProgressWrapper.style.display = 'none';
+      } else {
+        buttons[selectedIndex].classList.add('selected');
+        checkBtn.disabled = false;
+        checkBtn.style.display = 'inline-block';
         nextBtn.style.display = 'none';
-        prevBtn.style.display = 'none';
-        resultsScreen.style.display = 'block';
-
-        finalScore.textContent = `${score} / ${totalQuestions}`;
-        const finalRatio = Math.round((score / totalQuestions) * 100);
-        finalPercentage.textContent = `${finalRatio}%`;
-
-        if (finalRatio >= 90) {
-            performanceFeedback.textContent = "Outstanding Performance! You have mastered all Prelim Engineering Economics terms and definitions.";
-            performanceFeedback.style.color = "var(--success)";
-        } else if (finalRatio >= 75) {
-            performanceFeedback.textContent = "Good Passing Standard. You demonstrate strong fundamental command over Prelim terms.";
-            performanceFeedback.style.color = "var(--text)";
-        } else {
-            performanceFeedback.textContent = "Review Recommended. Go over the Principles and Cost Concepts terminology and try again.";
-            performanceFeedback.style.color = "var(--error)";
-        }
+      }
+    } else {
+      checkBtn.disabled = true;
+      checkBtn.style.display = 'inline-block';
+      nextBtn.style.display = 'none';
     }
 
-    function restartQuiz() {
-        initQuiz();
-    }
+    prevBtn.disabled = currentIdx === 0;
+  }
 
-    window.onload = initQuiz;
+  function selectOption(index) {
+    if (checkedState[currentIdx]) return;
+
+    userAnswers[currentIdx] = index;
+    const buttons = optionsGrid.querySelectorAll('.option-btn');
+    
+    buttons.forEach((btn, i) => {
+      btn.classList.toggle('selected', i === index);
+    });
+
+    checkBtn.disabled = false;
+  }
+
+  function toggleHint() {
+    const item = quizData[currentIdx];
+    if (hintBox.style.display === 'block') {
+      hintBox.style.display = 'none';
+    } else {
+      hintText.innerText = item.hint;
+      hintBox.style.display = 'block';
+    }
+  }
+
+  function checkAnswer() {
+    if (userAnswers[currentIdx] === null) return;
+
+    checkedState[currentIdx] = true;
+    const item = quizData[currentIdx];
+    const selected = userAnswers[currentIdx];
+    const buttons = optionsGrid.querySelectorAll('.option-btn');
+
+    buttons.forEach((btn, i) => {
+      btn.disabled = true;
+      if (i === item.answer) btn.classList.add('correct');
+      if (i === selected && i !== item.answer) btn.classList.add('wrong');
+    });
+
+    showExplanation();
+
+    checkBtn.style.display = 'none';
+    nextBtn.style.display = 'inline-block';
+  }
+
+  function showExplanation() {
+    const item = quizData[currentIdx];
+    const isCorrect = userAnswers[currentIdx] === item.answer;
+
+    explanationBox.style.display = 'block';
+    if (isCorrect) {
+      explanationBox.className = 'explanation-box correct-bg';
+      explanationTitle.innerText = 'Correct!';
+    } else {
+      explanationBox.className = 'explanation-box wrong-bg';
+      explanationTitle.innerText = 'Incorrect';
+    }
+    explanationText.innerText = item.explanation;
+  }
+
+  function nextQuestion() {
+    if (currentIdx < quizData.length - 1) {
+      currentIdx++;
+      loadQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentIdx > 0) {
+      currentIdx--;
+      loadQuestion();
+    }
+  }
+
+  function showResults() {
+    quizScreen.classList.remove('active');
+    resultScreen.classList.add('active');
+
+    let score = 0;
+    quizData.forEach((item, i) => {
+      if (userAnswers[i] === item.answer) score++;
+    });
+
+    const scoreElem = document.getElementById('score-text');
+    scoreElem.innerText = `${score} / ${quizData.length}`;
+
+    const percentage = (score / quizData.length) * 100;
+    const msg = document.getElementById('feedback-message');
+    
+    if (percentage >= 90) {
+      msg.innerText = "Outstanding! You have mastered Engineering Economics terms and formulas.";
+    } else if (percentage >= 75) {
+      msg.innerText = "Great job! You have a solid grasp of the concepts.";
+    } else if (percentage >= 50) {
+      msg.innerText = "Good effort! Review the incorrect terms to improve your score.";
+    } else {
+      msg.innerText = "Keep practicing! Review the handout definitions and try again.";
+    }
+  }
+
+  function restartQuiz() {
+    currentIdx = 0;
+    userAnswers.fill(null);
+    checkedState.fill(false);
+    resultScreen.classList.remove('active');
+    startScreen.classList.add('active');
+  }
 </script>
 
 </body>
